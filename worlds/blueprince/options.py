@@ -28,6 +28,16 @@ class RoomDraftSanity(Toggle):
     default = True
 
     visibility = Visibility.all
+class FloorplanDraftSanity(Toggle):
+    """
+    Floorplan draft sanity is an extension of Room Draft Sanity, requiring the floorplan of the room to be found
+    before the room is added to the drafting pool.
+    """
+    display_name = "Floorplan Draft Sanity"
+
+    default = False
+
+    visibility = Visibility.all
 
 class StandardItemSanity(Toggle):
     """

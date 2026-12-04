@@ -473,6 +473,11 @@ def create_all_items(world: BluePrinceWorld) -> None:
     permanent_additions = [world.create_item(k) for k in permanent_unlocks]
     itempool += permanent_additions
 
+    # WIP: Comment out if it breaks stuff.
+    added_floorplans = [world.create_item(k) for k in floorplan_unlocks]
+    itempool += added_floorplans
+    #
+
     # remove anything that isn't implemented yet
     for item in to_precollect.copy():
         if not is_implemented(item.name, world):

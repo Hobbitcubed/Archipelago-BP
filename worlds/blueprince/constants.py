@@ -6,6 +6,9 @@ from typing import Dict, Set
 
 
 ROOM_DRAFT_SANITY = "room_draft_sanity"
+# Subcategory: Floorplans Required - WIP
+# Requires the floorplans of the rooms to be found before they can be drafted
+FLOORPLAN_DRAFT_SANITY = "floorplan_draft_sanity"
 STANDARD_ITEM_SANITY = "standard_item_sanity"
 WORKSHOP_SANITY = "workshop_sanity"
 UPGRADE_DISK_SANITY = "upgrade_disk_sanity"

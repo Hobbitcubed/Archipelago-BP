@@ -100,6 +100,8 @@ class BluePrinceWorld(World):
         # If you need access to the player's chosen options on the client side, there is a helper for that.
         slot_data = self.options.as_dict(
             "room_draft_sanity",
+            # "floorplan_draft_sanity",
+            # Work In Progress, see constants.py
             "locked_trunks_common",
             "locked_trunks_rare",
             "locked_trunks_complex",

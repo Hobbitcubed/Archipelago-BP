@@ -238,46 +238,80 @@ mora_jai_boxes = {
 } | aries_court_mora_jai_boxes
 # not adding atelier boxes, since they are basically already at the latest goal
 
+
+# Added a set of 2 rules for each found floorplan and studio addition. One rule is for obtaining it, and the other is for if the setting requiring it is off. This should theoretically allow the setting to be off and the existing system to still function correctly.
 drafting_studio_additions = {
     "Floorplan - Dovecote": {
         LOCATION_ID_KEY: all_areas["Drafting Studio"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: "Drafting Studio",
-        NONSANITY_LOCATION_KEY: "Dovecote"
+        NONSANITY_LOCATION_KEY: "Dovecote",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Dovecote"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
     "Floorplan - Kennel": {
         LOCATION_ID_KEY: all_areas["Drafting Studio"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2,
         LOCATION_ROOM_KEY: "Drafting Studio",
-        NONSANITY_LOCATION_KEY: "The Kennel"
+        NONSANITY_LOCATION_KEY: "The Kennel",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Kennel"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
     "Floorplan - Clock Tower": {
         LOCATION_ID_KEY: all_areas["Drafting Studio"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 3,
         LOCATION_ROOM_KEY: "Drafting Studio",
-        NONSANITY_LOCATION_KEY: "Clock Tower"
-    },
+        NONSANITY_LOCATION_KEY: "Clock Tower",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Clock Tower"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
+    }, # May need to be changed, classroom is a weird case.
     "Floorplan - Classroom": {
         LOCATION_ID_KEY: all_areas["Drafting Studio"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 4,
         LOCATION_ROOM_KEY: "Drafting Studio",
-        NONSANITY_LOCATION_KEY: "Classroom Exam"
+        NONSANITY_LOCATION_KEY: "Classroom Exam",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Classroom"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
     "Floorplan - Solarium": {
         LOCATION_ID_KEY: all_areas["Drafting Studio"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 5,
         LOCATION_ROOM_KEY: "Drafting Studio",
-        NONSANITY_LOCATION_KEY: "Solarium"
+        NONSANITY_LOCATION_KEY: "Solarium",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Solarium"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
     "Floorplan - Dormitory": {
         LOCATION_ID_KEY: all_areas["Drafting Studio"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 6,
         LOCATION_ROOM_KEY: "Drafting Studio",
-        NONSANITY_LOCATION_KEY: "Dormitory"
+        NONSANITY_LOCATION_KEY: "Dormitory",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Dormitory"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
     "Floorplan - Vestibule": {
         LOCATION_ID_KEY: all_areas["Drafting Studio"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 7,
         LOCATION_ROOM_KEY: "Drafting Studio",
-        NONSANITY_LOCATION_KEY: "Vestibule"
+        NONSANITY_LOCATION_KEY: "Vestibule",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Vestibule"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
     "Floorplan - Casino": {
         LOCATION_ID_KEY: all_areas["Drafting Studio"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 8,
         LOCATION_ROOM_KEY: "Drafting Studio",
-        NONSANITY_LOCATION_KEY: "Casino"
+        NONSANITY_LOCATION_KEY: "Casino",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Casino"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
 }
 
@@ -285,50 +319,90 @@ found_floorplans = {
     "Floorplan - Planetarium": {
         LOCATION_ID_KEY: all_areas["Observatory"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: "Observatory",
-        NONSANITY_LOCATION_KEY: "Planetarium"
+        NONSANITY_LOCATION_KEY: "Planetarium",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Planetarium"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
     "Floorplan - Mechanarium": {
         LOCATION_ID_KEY: all_areas["Rotating Gear"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: "Rotating Gear",
-        NONSANITY_LOCATION_KEY: "Mechanarium"
+        NONSANITY_LOCATION_KEY: "Mechanarium",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Mechanarium"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
     "Floorplan - Treasure Trove": {
         LOCATION_ID_KEY: all_areas["The Underpass"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2,
         LOCATION_ROOM_KEY: "The Underpass",
-        LOCATION_RULE_SIMPLE_COMMON: CanReachRegion("Boiler Room"),
+        LOCATION_RULE_SIMPLE_COMMON: And(
+            CanReachRegion("Boiler Room"),
+            Or(
+                Has("Treasure Trove"),
+                OptionFilter("Floorplan Draft Sanity", False)
+            )
+        ),
         # lambda state, world: state.can_reach_region("Boiler Room", world.player) and can_reach_with_dares(world, "Boiler Room", "Region"),
         NONSANITY_LOCATION_KEY: "Treasure Trove"
     },
     "Floorplan - Throne Room": {
         LOCATION_ID_KEY: all_areas["Orindian Ruins"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: "Orindian Ruins",
-        NONSANITY_LOCATION_KEY: "Throne Room"
+        NONSANITY_LOCATION_KEY: "Throne Room",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Throne Room"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     },
     "Floorplan - Tunnel": {
         LOCATION_ID_KEY: all_areas["Tunnel Area Entrance"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: "Tunnel Area Entrance",
         NONSANITY_LOCATION_KEY: "Tunnel",
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            CanReachItemLocation("Burning Glass"),
-            CanReachItemLocation("TORCH")
-        ),
+        LOCATION_RULE_SIMPLE_COMMON: And( 
+            Or(
+                CanReachItemLocation("Burning Glass"),
+                CanReachItemLocation("TORCH")
+            ),
+            Or(
+                Has("Tunnel"),
+                OptionFilter("Floorplan Draft Sanity", False)
+            )
+        )
     },
     "Floorplan - Conservatory": {
         LOCATION_ID_KEY: all_areas["Campsite"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: "Campsite",
         NONSANITY_LOCATION_KEY: "Conservatory",
-        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation("SHOVEL"),
+        LOCATION_RULE_SIMPLE_COMMON: And(
+            CanReachItemLocation("SHOVEL"),
+            Or(
+                Has("Conservatory"),
+                OptionFilter("Floorplan Draft Sanity", False)
+            )
+        ),
     },
     "Floorplan - Lost And Found": {
         LOCATION_ID_KEY: all_areas["Basement"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: "Basement",
         NONSANITY_LOCATION_KEY: "Lost & Found",
-        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation("SHOVEL"),
+        LOCATION_RULE_SIMPLE_COMMON: And(
+            CanReachItemLocation("SHOVEL"),
+            Or(
+                Has("Lost And Found"),
+                OptionFilter("Floorplan Draft Sanity", False)
+            )
+        ),
     },
     "Floorplan - Closed Exhibit": {
         LOCATION_ID_KEY: all_areas["Study"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: "Study",
-        NONSANITY_LOCATION_KEY: "Closed Exhibit"
+        NONSANITY_LOCATION_KEY: "Closed Exhibit",
+        LOCATION_RULE_SIMPLE_COMMON: Or(
+            Has("Closed Exhibit"),
+            OptionFilter("Floorplan Draft Sanity", False)
+        )
     }
 }
 
