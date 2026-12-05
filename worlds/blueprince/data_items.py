@@ -597,9 +597,9 @@ shop_items = gift_shop_items | bookshop_items | showroom_items | armory_items
 # 
 
 floorplan_unlocks = {
-    "Dovecote": {
+    "The Dovecote": {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
-        ITEM_ID_KEY: 7001,
+        ITEM_ID_KEY: 7017,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
     "Kennel": {
@@ -681,7 +681,7 @@ floorplan_unlocks = {
 }
 
 
-all_items_excluding_upgrade_items = upgrade_disks | keys | workshop_items | shop_items | other_items | permanent_unlocks
+all_items_excluding_upgrade_items = upgrade_disks | keys | workshop_items | shop_items | other_items | permanent_unlocks | floorplan_unlocks
 all_items = all_items_excluding_upgrade_items | upgrade_items
 
 #############################

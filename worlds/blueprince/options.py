@@ -503,6 +503,7 @@ class DevTesting(Toggle):
 class BluePrinceOptions(PerGameCommonOptions):
 
     room_draft_sanity: RoomDraftSanity
+    floorplan_draft_sanity: FloorplanDraftSanity
     starting_room_amount: StartingRoomAmount
     locked_trunks_common: LockedTrunkCommonCount
     locked_trunks_rare: LockedTrunkRareCount
@@ -544,6 +545,7 @@ option_groups = [
         "Sanity Options",
         [
             RoomDraftSanity,
+            FloorplanDraftSanity,
             StartingRoomAmount,
             LockedTrunkCommonCount,
             LockedTrunkRareCount,
@@ -578,6 +580,7 @@ option_groups = [
 option_presets = {
     "Antechamber Basic": {
         "room_draft_sanity": True,
+        "floorplan_draft_sanity": True,
         "starting_room_amount": StartingRoomAmount.range_start,
         "locked_trunks_common": 0,
         "locked_trunks_rare": 0,
@@ -626,6 +629,7 @@ option_presets = {
     },
     "Room 46 Basic": {
         "room_draft_sanity": True,
+        "floorplan_draft_sanity": True,
         "starting_room_amount": StartingRoomAmount.range_start,
         "locked_trunks_common": 0,
         "locked_trunks_rare": 0,
